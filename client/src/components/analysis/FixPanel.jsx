@@ -25,7 +25,11 @@ export default function FixPanel({ analysis }) {
           <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
             Code Diff Before & After
           </h4>
-          <DiffViewer oldCode={analysis.errorInput} newCode={result.correctedCode} language={analysis.language} />
+          <DiffViewer
+            original={analysis.errorInput || ''}
+            modified={result.correctedCode || ''}
+            language={analysis.language}
+          />
         </div>
       )}
 

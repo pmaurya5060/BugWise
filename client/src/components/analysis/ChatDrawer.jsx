@@ -1,18 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Loader2, Bot, User } from 'lucide-react';
-import axios from 'axios';
+import api from '../../services/api';
 
 export default function ChatDrawer({ analysis, isOpen, onClose }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    if (analysis && analysis.chatHistory) {
-      setMessages(analysis.chatHistory);
-    }
-  }, [analysis]);
+    setMessages(Array.isArray(analysis?.chatHistory) ? analysis.chatHistory : []);
+    setInput('');
+    setError('');
+  }, [analysis?._id, analysis?.chatHistory]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -22,19 +23,24 @@ export default function ChatDrawer({ analysis, isOpen, onClose }) {
 
   const sendMessage = async (e) => {
     e.preventDefault();
-    if (!input.trim() || !analysis) return;
+    if (!input.trim() || !analysis || loading) return;
 
     const userMsg = input.trim();
     setInput('');
+    setError('');
     setMessages(prev => [...prev, { role: 'user', message: userMsg }]);
     setLoading(true);
 
     try {
-      const token = localStorage.getItem('token');
-      const res = await axios.post(`/api/analyses/${analysis._id}/chat`, { userMessage: userMsg }, { headers: { Authorization: `Bearer ${token}` } });
-      setMessages(res.data.data); // Replace entirely with updated history
+      const res = await api.post(`/analyses/${analysis._id}/chat`, { userMessage: userMsg });
+      if (!Array.isArray(res.data.data)) {
+        throw new Error('Invalid chat response from server');
+      }
+      setMessages(res.data.data);
     } catch (err) {
-      setMessages(prev => [...prev, { role: 'assistant', message: 'Error: Failed to reach AI assistant. Please try again later.' }]);
+      setMessages(prev => prev.slice(0, -1));
+      setInput(userMsg);
+      setError(err.response?.data?.message || 'Failed to reach AI assistant. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -76,11 +82,15 @@ export default function ChatDrawer({ analysis, isOpen, onClose }) {
         <div ref={messagesEndRef} />
       </div>
 
+      {error && <p role="alert" className="px-4 pb-2 bg-slate-900 text-xs text-rose-400">{error}</p>}
       <form onSubmit={sendMessage} className="p-4 bg-slate-900 border-t border-slate-800 flex gap-2">
         <input
           type="text"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            setError('');
+          }}
           placeholder="Ask a question..."
           className="flex-1 bg-[#080b12] border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
         />

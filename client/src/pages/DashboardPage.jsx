@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Terminal, Copy, Check, Info, Sparkles, History, Loader2, MessageSquare } from 'lucide-react';
-import axios from 'axios';
 import { Link } from 'react-router-dom';
+import api from '../services/api';
 import MonacoEditor from '../components/MonacoEditor';
 import OverviewPanel from '../components/analysis/OverviewPanel';
 import FixPanel from '../components/analysis/FixPanel';
@@ -37,11 +37,9 @@ const DashboardPage = () => {
     setCurrentAnalysis(null);
 
     try {
-      const token = localStorage.getItem('token');
-      const response = await axios.post(
-        '/api/analyses',
-        { language, errorInput, context },
-        { headers: { Authorization: `Bearer ${token}` } }
+      const response = await api.post(
+        '/analyses',
+        { language, errorInput, context }
       );
       setCurrentAnalysis(response.data.data);
       setActiveTab('Overview');

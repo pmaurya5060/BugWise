@@ -1,7 +1,7 @@
 import React from 'react';
 import { DiffEditor } from '@monaco-editor/react';
 
-export default function DiffViewer({ original, modified, language = 'javascript', height = '350px' }) {
+export default function DiffViewer({ original = '', modified = '', language = 'javascript', height = '350px' }) {
   return (
     <div className="rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shadow-inner">
       <DiffEditor

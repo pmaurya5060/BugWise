@@ -17,8 +17,10 @@ jest.mock('../services/aiService', () => ({
     correctedCode: 'console.log("fixed");',
     whyItWorks: 'Works because of fix',
     preventionTips: ['Tip 1']
-  })
+  }),
+  chatFollowUp: jest.fn().mockResolvedValue('Mocked follow-up answer')
 }));
+const { chatFollowUp } = require('../services/aiService');
 
 const generateTestToken = (id) => {
   return jwt.sign(
@@ -70,6 +72,58 @@ describe('Analysis Endpoints & Authorization', () => {
     expect(res.statusCode).toBe(201);
     expect(res.body.success).toBe(true);
     expect(res.body.data).toHaveProperty('result');
+  });
+
+  test('POST /api/analyses/:id/chat saves and returns string chat messages with analysis context', async () => {
+    let chatFollowUpArgs;
+    const analysis = {
+      _id: userAAnalysisId,
+      userId: userAId,
+      language: 'JavaScript',
+      errorInput: 'const value = null; value.name;',
+      result: {
+        summary: 'A null value is accessed',
+        rootCause: 'value is null',
+        suggestedFix: 'Check the value before reading name',
+        correctedCode: 'if (value) value.name;'
+      },
+      chatHistory: [],
+      save: jest.fn().mockResolvedValue(true)
+    };
+    Analysis.findById.mockResolvedValue(analysis);
+    chatFollowUp.mockImplementationOnce((args) => {
+      chatFollowUpArgs = { ...args, chatHistory: [...args.chatHistory] };
+      return Promise.resolve('Mocked follow-up answer');
+    });
+
+    const res = await request(app)
+      .post(`/api/analyses/${userAAnalysisId}/chat`)
+      .set('Authorization', `Bearer ${userAToken}`)
+      .send({ userMessage: 'Why does this throw?' });
+
+    expect(res.statusCode).toBe(200);
+    expect(chatFollowUpArgs).toEqual({
+      language: 'JavaScript',
+      code: analysis.errorInput,
+      originalAnalysis: analysis.result,
+      chatHistory: [],
+      userMessage: 'Why does this throw?'
+    });
+    expect(analysis.save).toHaveBeenCalled();
+    expect(res.body.data).toEqual([
+      { role: 'user', message: 'Why does this throw?' },
+      { role: 'assistant', message: 'Mocked follow-up answer' }
+    ]);
+  });
+
+  test('POST /api/analyses/:id/chat rejects an empty message', async () => {
+    const res = await request(app)
+      .post(`/api/analyses/${userAAnalysisId}/chat`)
+      .set('Authorization', `Bearer ${userAToken}`)
+      .send({ userMessage: '  ' });
+
+    expect(res.statusCode).toBe(400);
+    expect(chatFollowUp).not.toHaveBeenCalled();
   });
 
   test('GET /api/analyses should return only the logged-in user analyses', async () => {
