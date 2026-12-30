@@ -105,7 +105,7 @@ const LandingPage = () => {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to={isAuthenticated ? '/dashboard' : '/register'}
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-600/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+              className="glass-button w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-600/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
             >
               Explain My Bug Now
               <ArrowRight className="w-5 h-5" />
@@ -113,7 +113,7 @@ const LandingPage = () => {
             {!isAuthenticated && (
               <Link
                 to="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-300 bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:text-white transition-all text-center"
+                className="glass-button w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-300 bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:text-white transition-all text-center"
               >
                 Sign In to Dashboard
               </Link>
@@ -242,7 +242,7 @@ const UserList = ({ users = [] }) => users.map(user => <UserCard key={user.id} {
           </p>
           <Link
             to={isAuthenticated ? '/dashboard' : '/register'}
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-600/30 transition-all"
+            className="glass-button inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-600/30 transition-all"
           >
             Start Debugging Now
             <ArrowRight className="w-5 h-5" />

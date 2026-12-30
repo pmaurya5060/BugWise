@@ -137,7 +137,7 @@ const HistoryPage = () => {
           </form>
 
           {/* Language Pills / Dropdown */}
-          <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+          <div className="smooth-scroll flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
             <Filter className="w-4 h-4 text-slate-400 flex-shrink-0" />
             <span className="text-xs font-semibold text-slate-400 uppercase mr-1">Language:</span>
             <select
@@ -233,7 +233,7 @@ const HistoryPage = () => {
         {/* Modal Detail View */}
         {activeItem && (
           <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="glass-panel max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-slate-700 shadow-2xl relative space-y-6">
+            <div className="smooth-scroll glass-panel max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-slate-700 shadow-2xl relative space-y-6">
               
               <button
                 onClick={() => setActiveItem(null)}

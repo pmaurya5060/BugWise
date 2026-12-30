@@ -80,4 +80,26 @@ describe('Auth Endpoints', () => {
     expect(res.statusCode).toBe(401);
     expect(res.body.success).toBe(false);
   });
+
+  test('CORS should allow the deployed frontend origin in production', async () => {
+    const previousNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+
+    try {
+      const res = await request(app)
+        .options('/api/auth/login')
+        .set('Origin', 'https://bug-wise.vercel.app')
+        .set('Access-Control-Request-Method', 'POST')
+        .set('Access-Control-Request-Headers', 'content-type');
+
+      expect(res.statusCode).toBe(204);
+      expect(res.headers['access-control-allow-origin']).toBe('https://bug-wise.vercel.app');
+    } finally {
+      if (previousNodeEnv === undefined) {
+        delete process.env.NODE_ENV;
+      } else {
+        process.env.NODE_ENV = previousNodeEnv;
+      }
+    }
+  });
 });

@@ -16,7 +16,8 @@ export default function ChatDrawer({ analysis, isOpen, onClose }) {
   }, [analysis?._id, analysis?.chatHistory]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    messagesEndRef.current?.scrollIntoView({ behavior });
   }, [messages, isOpen]);
 
   if (!isOpen) return null;
@@ -57,7 +58,7 @@ export default function ChatDrawer({ analysis, isOpen, onClose }) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#080b12]">
+      <div className="smooth-scroll flex-1 overflow-y-auto p-4 space-y-4 bg-[#080b12]">
         {messages.length === 0 && (
           <div className="text-center text-slate-500 text-sm mt-10">
             Ask any follow-up questions about this bug analysis.

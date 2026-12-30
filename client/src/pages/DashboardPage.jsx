@@ -138,7 +138,7 @@ const DashboardPage = () => {
                 </button>
 
                 {/* Tabs */}
-                <div className="flex overflow-x-auto border-b border-slate-800 bg-slate-900/50 p-2 pr-24 scrollbar-hide">
+                <div className="smooth-scroll flex overflow-x-auto border-b border-slate-800 bg-slate-900/50 p-2 pr-24 scrollbar-hide">
                   {TABS.map(tab => (
                     <button
                       key={tab}

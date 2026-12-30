@@ -9,26 +9,45 @@ export const AuthProvider = ({ children }) => {
     return savedUser ? JSON.parse(savedUser) : null;
   });
   const [token, setToken] = useState(() => localStorage.getItem('token') || '');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => (
+    Boolean(localStorage.getItem('token')) && !localStorage.getItem('user')
+  ));
 
   useEffect(() => {
+    let cancelled = false;
+
     const verifyUser = async () => {
-      if (token) {
-        try {
-          const response = await api.get('/auth/me');
-          if (response.data.success) {
-            setUser(response.data.data);
-            localStorage.setItem('user', JSON.stringify(response.data.data));
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await api.get('/auth/me', { timeout: 10000 });
+        if (!cancelled && response.data.success) {
+          setUser(response.data.data);
+          localStorage.setItem('user', JSON.stringify(response.data.data));
+        }
+      } catch (err) {
+        if (!cancelled) {
+          if (err.response?.status === 401) {
+            logout();
+          } else if (err.code !== 'ERR_CANCELED') {
+            console.error('Token validation failed:', err);
           }
-        } catch (err) {
-          console.error('Token validation failed:', err);
-          logout();
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
         }
       }
-      setLoading(false);
     };
 
     verifyUser();
+
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
 
   const login = async (email, password) => {

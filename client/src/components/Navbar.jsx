@@ -105,7 +105,7 @@ const Navbar = () => {
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/20 transition-all duration-200"
+                className="glass-button px-4 py-2 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/20 transition-all duration-200"
               >
                 Get Started
               </Link>
@@ -170,14 +170,14 @@ const Navbar = () => {
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 rounded-lg"
+                className="glass-button w-full text-center py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 rounded-lg"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg"
+                className="glass-button w-full text-center py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg"
               >
                 Get Started
               </Link>

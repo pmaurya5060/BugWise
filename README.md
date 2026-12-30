@@ -37,10 +37,13 @@ BugWise is a full-stack, AI-powered developer tool designed to analyze code snip
 Create a `.env` file in the `server` directory based on `.env.example`:
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster...
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster...
 JWT_SECRET=your_super_secret_jwt_key
 OPENAI_API_KEY=sk-proj-...
+CLIENT_URL=http://localhost:5173,https://bug-wise.vercel.app
 ```
+
+For production, set `CLIENT_URL` on the server host to the frontend origin (add multiple origins as a comma-separated list).
 
 ### Installation
 1. Install server dependencies: `cd server && npm install`
