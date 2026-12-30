@@ -65,7 +65,7 @@ const HistoryPage = () => {
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to load analysis history');
-    } fontFinally: {
+    } finally {
       setLoading(false);
     }
   };
